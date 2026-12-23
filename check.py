@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """Filter playlist keeping only working HLS streams.
 
-Input:  zabava-clean.m3u, zabava-lite.m3u
-Output: zabava-clean-working.m3u, zabava-lite-working.m3u
+Input:  zabava-clean.m3u, zabava-lite.m3u (39 "ТВ" + остальные "Остальные")
+Output: zabava-clean-working.m3u, zabava-lite-working.m3u (порядок и группы сохраняются)
 
 A stream is considered working if:
   - playlist URL returns HTTP 200 and starts with #EXTM3U
