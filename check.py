@@ -11,6 +11,8 @@ A stream is considered working if:
   - first media segment is reachable (HTTP 200/206, non-empty)
   - it is not in EXCLUDED_IDS (streams that return 404 from Russian networks,
     but sometimes HTTP 200 from GitHub's US runners)
+  - streams in FORCE_KEEP_IDS are kept (Rutube geo-blocks GitHub's US runners,
+    but they work from Russian networks and were verified locally)
 """
 import concurrent.futures
 import re
@@ -46,6 +48,14 @@ EXCLUDED_IDS = {
     "CH_R01_ULPRAVDA",
 }
 
+# Rutube streams that work from Russian networks (verified locally with
+# check-zabava.ps1) but fail from GitHub Actions runners in the US.
+FORCE_KEEP_IDS = {
+    "d1dff14680d4c84e27908983375f7e89",  # МузСоюз
+    "60b73481dcc9880850f22690142c8d17",  # Record Megamix
+    "9ae8e8a6dc58bdad66190475f9872ecd",  # Rutube TV
+}
+
 
 def http_get(url, headers=None, timeout=TIMEOUT, limit=None):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
@@ -70,6 +80,8 @@ def first_uri(text):
 def check_stream(url):
     if any(f"/{cid}/" in url for cid in EXCLUDED_IDS):
         return False
+    if "bl.rutube.ru/" in url and any(f"/{fid}/" in url for fid in FORCE_KEEP_IDS):
+        return True
     try:
         status, data = http_get(url)
         if status != 200:
