@@ -15,22 +15,33 @@ from pathlib import Path
 SOURCE_URL = "https://raw.githubusercontent.com/CrocoUser/zabava-project/refs/heads/main/zabava-full.m3u"
 OUT_FILE = Path(__file__).with_name("zabava-clean.m3u")
 LITE_FILE = Path(__file__).with_name("zabava-lite.m3u")
+RUTUBE_FILE = Path(__file__).with_name("gitverse-rutube.m3u")
 LITE_GROUPS = {"Основные", "Челябинск"}
-LITE_GROUP_TITLE = "ТВ"
+
+# Groups and order inside zabava-lite.m3u:
+# 1) local Chelyabinsk channels,
+# 2) federal channels in standard button order (Chelyabinsk/region variants),
+# 3) additional federal channels from "Основные",
+# 4) channels from the Rutube group of gitverse-ru-clean.m3u (gitverse-rutube.m3u),
+# 5) all other channels of the cleaned playlist.
+CHEL_GROUP_TITLE = "Челябинск"
+FED_GROUP_TITLE = "Федеральные"
+EXTRA_GROUP_TITLE = "Доп. федеральные"
+RUTUBE_GROUP_TITLE = "Rutube"
 REST_GROUP_TITLE = "Остальные"
 
-# Preferred order of the 39 "lite" channels (base_key values):
-# 1) federal channels in standard button order (Chelyabinsk/region variants),
-# 2) additional federal channels from "Основные",
-# 3) local Chelyabinsk channels.
-LITE_ORDER = [
+CHELYABINSK_ORDER = [
+    "31 канал", "отв", "ктрк", "ural1", "восточный экспресс", "злат-тв",
+    "инсит-тв", "бст", "тв-ин",
+]
+FEDERAL_ORDER = [
     "первый", "россия 1", "матч тв", "нтв", "пятый", "россия к", "карусель",
     "тв центр", "домашний", "тв-3", "звезда", "тнт", "муз-тв", "россия 24",
     "отр", "рен тв", "стс", "пятница!", "мир", "спас", "тнв планета",
+]
+EXTRA_FEDERAL_ORDER = [
     "2x2", "стс love", "солнце", "суббота", "тнт4", "че!", "ю", "всё тв",
     "москва 24",
-    "31 канал", "отв", "ктрк", "ural1", "восточный экспресс", "злат-тв",
-    "инсит-тв", "бст", "тв-ин",
 ]
 
 ALIASES = {
@@ -125,30 +136,46 @@ def main() -> int:
         pos = extinf.rfind(",")
         return extinf[:pos] + f' group-title="{title}"' + extinf[pos:]
 
-    lite_entries = [e for e in selected if e["group"] in LITE_GROUPS]
+    lite_by_key = {base_key(e["name"]): e for e in selected if e["group"] in LITE_GROUPS}
     rest_entries = [e for e in selected if e["group"] not in LITE_GROUPS]
-    order_rank = {key: i for i, key in enumerate(LITE_ORDER)}
-    lite_entries.sort(key=lambda e: (order_rank.get(base_key(e["name"]), len(LITE_ORDER)), selected.index(e)))
-    unknown = [e["name"] for e in lite_entries if base_key(e["name"]) not in order_rank]
+    known_keys = set(CHELYABINSK_ORDER) | set(FEDERAL_ORDER) | set(EXTRA_FEDERAL_ORDER)
+    unknown = [e["name"] for k, e in lite_by_key.items() if k not in known_keys]
     if unknown:
-        print("WARNING: lite channels not in LITE_ORDER (appended at end): " + "; ".join(unknown))
+        print("WARNING: lite channels not in order lists (appended to extra federal): " + "; ".join(unknown))
 
-    lite_ids = {id(e) for e in lite_entries}
+    def pick(order):
+        return [lite_by_key[k] for k in order if k in lite_by_key]
+
+    rutube_entries = []
+    if RUTUBE_FILE.exists():
+        _, rutube_entries = parse(RUTUBE_FILE.read_text(encoding="utf-8-sig"))
+    else:
+        print(f"WARNING: {RUTUBE_FILE.name} not found, Rutube section skipped")
+
+    ordered = (
+        [(CHEL_GROUP_TITLE, e) for e in pick(CHELYABINSK_ORDER)]
+        + [(FED_GROUP_TITLE, e) for e in pick(FEDERAL_ORDER)]
+        + [(EXTRA_GROUP_TITLE, e) for e in pick(EXTRA_FEDERAL_ORDER)]
+        + [(EXTRA_GROUP_TITLE, lite_by_key[k]) for k in lite_by_key if k not in known_keys]
+        + [(RUTUBE_GROUP_TITLE, e) for e in rutube_entries]
+        + [(REST_GROUP_TITLE, e) for e in rest_entries]
+    )
+
     lite_out = list(header)
-    lite_count = 0
-    for e in lite_entries + rest_entries:
-        title = LITE_GROUP_TITLE if id(e) in lite_ids else REST_GROUP_TITLE
+    counts = {}
+    for title, e in ordered:
         lite_out.append(with_group(e["extinf"], title))
         lite_out.extend(e["extra"])
         lite_out.append(e["url"])
-        lite_count += 1
+        counts[title] = counts.get(title, 0) + 1
     lite_content = "\n".join(lite_out) + "\n"
+    summary = ", ".join(f"{k}: {v}" for k, v in counts.items())
     old_lite = LITE_FILE.read_text(encoding="utf-8") if LITE_FILE.exists() else None
     if old_lite != lite_content:
         LITE_FILE.write_text(lite_content, encoding="utf-8", newline="\n")
-        print(f"Updated lite: {lite_count} channels ({len(lite_entries)} in {LITE_GROUP_TITLE}, {len(rest_entries)} in {REST_GROUP_TITLE})")
+        print(f"Updated lite: {len(ordered)} channels ({summary})")
     else:
-        print(f"No changes lite: {lite_count} channels")
+        print(f"No changes lite: {len(ordered)} channels ({summary})")
     return 0
 
 
