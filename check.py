@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """Filter playlist keeping only working HLS streams.
 
-Input:  zabava-clean.m3u, zabava-lite.m3u (39 "ТВ" + остальные "Остальные")
+Input:  zabava-clean.m3u, zabava-lite.m3u (Челябинск, Федеральные, Доп. федеральные,
+        тематические группы, Rutube, Региональные)
 Output: zabava-clean-working.m3u, zabava-lite-working.m3u (порядок и группы сохраняются)
 
 A stream is considered working if:
