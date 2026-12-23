@@ -9,6 +9,8 @@ A stream is considered working if:
   - playlist URL returns HTTP 200 and starts with #EXTM3U
   - if it is a master playlist, first variant playlist also returns #EXTM3U with #EXTINF
   - first media segment is reachable (HTTP 200/206, non-empty)
+  - it is not in EXCLUDED_IDS (streams that return 404 from Russian networks,
+    but sometimes HTTP 200 from GitHub's US runners)
 """
 import concurrent.futures
 import re
@@ -26,6 +28,23 @@ JOBS = [
 UA = "HlsWinkPlayer"
 TIMEOUT = 15
 WORKERS = 16
+
+# Dead from Russian networks (confirmed locally with check-zabava.ps1), although
+# GitHub Actions runners in the US sometimes receive HTTP 200 for these paths.
+EXCLUDED_IDS = {
+    "CH_STV24HD",
+    "CH_KRYM1",
+    "CH_MILLET",
+    "CH_PERVIJSEVASTOPOL",
+    "CH_NTSHD",
+    "CH_STVHD",
+    "CH_EVPATORIATVHD",
+    "CH_TRK555HD",
+    "CH_R01_1GORODSKOY",
+    "CH_R04_OTT_ARKTIKA24_URAL_YNF",
+    "CH_R05_KAMINTV",
+    "CH_R01_ULPRAVDA",
+}
 
 
 def http_get(url, headers=None, timeout=TIMEOUT, limit=None):
@@ -49,6 +68,8 @@ def first_uri(text):
 
 
 def check_stream(url):
+    if any(f"/{cid}/" in url for cid in EXCLUDED_IDS):
+        return False
     try:
         status, data = http_get(url)
         if status != 200:
