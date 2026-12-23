@@ -14,6 +14,9 @@ from pathlib import Path
 
 SOURCE_URL = "https://raw.githubusercontent.com/CrocoUser/zabava-project/refs/heads/main/zabava-full.m3u"
 OUT_FILE = Path(__file__).with_name("zabava-clean.m3u")
+LITE_FILE = Path(__file__).with_name("zabava-lite.m3u")
+LITE_GROUPS = {"Основные", "Челябинск"}
+LITE_GROUP_TITLE = "ТВ"
 
 ALIASES = {
     "первый канал": "первый",
@@ -100,6 +103,29 @@ def main() -> int:
         print(f"Updated: {len(entries)} -> {len(selected)} channels")
     else:
         print(f"No changes: {len(entries)} -> {len(selected)} channels")
+
+    lite_out = list(header)
+    lite_count = 0
+    for e in selected:
+        if e["group"] not in LITE_GROUPS:
+            continue
+        extinf = e["extinf"]
+        if re.search(r'group-title="[^"]*"', extinf):
+            extinf = re.sub(r'group-title="[^"]*"', f'group-title="{LITE_GROUP_TITLE}"', extinf, count=1)
+        else:
+            pos = extinf.rfind(",")
+            extinf = extinf[:pos] + f' group-title="{LITE_GROUP_TITLE}"' + extinf[pos:]
+        lite_out.append(extinf)
+        lite_out.extend(e["extra"])
+        lite_out.append(e["url"])
+        lite_count += 1
+    lite_content = "\n".join(lite_out) + "\n"
+    old_lite = LITE_FILE.read_text(encoding="utf-8") if LITE_FILE.exists() else None
+    if old_lite != lite_content:
+        LITE_FILE.write_text(lite_content, encoding="utf-8", newline="\n")
+        print(f"Updated lite: {lite_count} channels")
+    else:
+        print(f"No changes lite: {lite_count} channels")
     return 0
 
 
