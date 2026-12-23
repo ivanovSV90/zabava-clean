@@ -16,6 +16,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Debug dead urls
+        run: |
+          for u in \
+            https://zabava-htlive.cdn.ngenix.net/hls/CH_STV24HD/variant.m3u8 \
+            https://rt-sib-omsk-htlive.cdn.ngenix.net/hls/CH_R01_1GORODSKOY/variant.m3u8 \
+            https://github.com/CrocoUser/files/raw/refs/heads/main/infokanal.m3u8 ; do
+            curl -sS -L --max-time 15 -o /tmp/out.bin -w "curl code=%{http_code} ip=%{remote_ip} size=%{size_download} $u\n" -A HlsWinkPlayer "$u" || true
+            head -c 40 /tmp/out.bin | tr '\n' ' '; echo
+          done
+          python - <<'PY'
+          import urllib.request
+          for u in ["https://zabava-htlive.cdn.ngenix.net/hls/CH_STV24HD/variant.m3u8", "https://zabava-htlive.cdn.ngenix.net/hls/CH_2X2/variant.m3u8"]:
+              try:
+                  req = urllib.request.Request(u, headers={"User-Agent": "HlsWinkPlayer", "Accept": "*/*"})
+                  with urllib.request.urlopen(req, timeout=15) as r:
+                      data = r.read(200)
+                      print("urllib", r.status, u, repr(data[:60]))
+              except Exception as e:
+                  print("urllib ERR", u, type(e).__name__, e)
+          PY
       - name: Rebuild cleaned playlist
         run: python clean.py
       - name: Filter working streams
