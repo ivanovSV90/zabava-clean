@@ -18,14 +18,16 @@ jobs:
           python-version: "3.x"
       - name: Rebuild cleaned playlist
         run: python clean.py
+      - name: Filter working streams
+        run: python check.py
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add zabava-clean.m3u zabava-lite.m3u
+          git add zabava-clean.m3u zabava-lite.m3u zabava-clean-working.m3u zabava-lite-working.m3u
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Update cleaned playlist"
+            git commit -m "Update playlists"
             git push
           fi
