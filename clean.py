@@ -17,6 +17,21 @@ OUT_FILE = Path(__file__).with_name("zabava-clean.m3u")
 LITE_FILE = Path(__file__).with_name("zabava-lite.m3u")
 LITE_GROUPS = {"Основные", "Челябинск"}
 LITE_GROUP_TITLE = "ТВ"
+REST_GROUP_TITLE = "Остальные"
+
+# Preferred order of the 39 "lite" channels (base_key values):
+# 1) federal channels in standard button order (Chelyabinsk/region variants),
+# 2) additional federal channels from "Основные",
+# 3) local Chelyabinsk channels.
+LITE_ORDER = [
+    "первый", "россия 1", "матч тв", "нтв", "пятый", "россия к", "карусель",
+    "тв центр", "домашний", "тв-3", "звезда", "тнт", "муз-тв", "россия 24",
+    "отр", "рен тв", "стс", "пятница!", "мир", "спас", "тнв планета",
+    "2x2", "стс love", "солнце", "суббота", "тнт4", "че!", "ю", "всё тв",
+    "москва 24",
+    "31 канал", "отв", "ктрк", "ural1", "восточный экспресс", "злат-тв",
+    "инсит-тв", "бст", "тв-ин",
+]
 
 ALIASES = {
     "первый канал": "первый",
@@ -104,18 +119,26 @@ def main() -> int:
     else:
         print(f"No changes: {len(entries)} -> {len(selected)} channels")
 
+    def with_group(extinf: str, title: str) -> str:
+        if re.search(r'group-title="[^"]*"', extinf):
+            return re.sub(r'group-title="[^"]*"', f'group-title="{title}"', extinf, count=1)
+        pos = extinf.rfind(",")
+        return extinf[:pos] + f' group-title="{title}"' + extinf[pos:]
+
+    lite_entries = [e for e in selected if e["group"] in LITE_GROUPS]
+    rest_entries = [e for e in selected if e["group"] not in LITE_GROUPS]
+    order_rank = {key: i for i, key in enumerate(LITE_ORDER)}
+    lite_entries.sort(key=lambda e: (order_rank.get(base_key(e["name"]), len(LITE_ORDER)), selected.index(e)))
+    unknown = [e["name"] for e in lite_entries if base_key(e["name"]) not in order_rank]
+    if unknown:
+        print("WARNING: lite channels not in LITE_ORDER (appended at end): " + "; ".join(unknown))
+
+    lite_ids = {id(e) for e in lite_entries}
     lite_out = list(header)
     lite_count = 0
-    for e in selected:
-        if e["group"] not in LITE_GROUPS:
-            continue
-        extinf = e["extinf"]
-        if re.search(r'group-title="[^"]*"', extinf):
-            extinf = re.sub(r'group-title="[^"]*"', f'group-title="{LITE_GROUP_TITLE}"', extinf, count=1)
-        else:
-            pos = extinf.rfind(",")
-            extinf = extinf[:pos] + f' group-title="{LITE_GROUP_TITLE}"' + extinf[pos:]
-        lite_out.append(extinf)
+    for e in lite_entries + rest_entries:
+        title = LITE_GROUP_TITLE if id(e) in lite_ids else REST_GROUP_TITLE
+        lite_out.append(with_group(e["extinf"], title))
         lite_out.extend(e["extra"])
         lite_out.append(e["url"])
         lite_count += 1
@@ -123,7 +146,7 @@ def main() -> int:
     old_lite = LITE_FILE.read_text(encoding="utf-8") if LITE_FILE.exists() else None
     if old_lite != lite_content:
         LITE_FILE.write_text(lite_content, encoding="utf-8", newline="\n")
-        print(f"Updated lite: {lite_count} channels")
+        print(f"Updated lite: {lite_count} channels ({len(lite_entries)} in {LITE_GROUP_TITLE}, {len(rest_entries)} in {REST_GROUP_TITLE})")
     else:
         print(f"No changes lite: {lite_count} channels")
     return 0
