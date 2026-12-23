@@ -16,19 +16,31 @@ SOURCE_URL = "https://raw.githubusercontent.com/CrocoUser/zabava-project/refs/he
 OUT_FILE = Path(__file__).with_name("zabava-clean.m3u")
 LITE_FILE = Path(__file__).with_name("zabava-lite.m3u")
 RUTUBE_FILE = Path(__file__).with_name("gitverse-rutube.m3u")
+EXTRA_FILE = Path(__file__).with_name("ngrch-extra.m3u")
 LITE_GROUPS = {"Основные", "Челябинск"}
 
 # Groups and order inside zabava-lite.m3u:
 # 1) local Chelyabinsk channels,
 # 2) federal channels in standard button order (Chelyabinsk/region variants),
-# 3) additional federal channels from "Основные",
-# 4) channels from the Rutube group of gitverse-ru-clean.m3u (gitverse-rutube.m3u),
-# 5) all other channels of the cleaned playlist.
+# 3) additional federal channels from "Основные" (replaced by Chelyabinsk +2 streams),
+# 4) thematic groups from ngrch-extra.m3u,
+# 5) Rutube: gitverse-rutube.m3u + new Rutube streams from ngrch-extra.m3u,
+# 6) Региональные: all other channels of the cleaned playlist + new regional channels.
 CHEL_GROUP_TITLE = "Челябинск"
 FED_GROUP_TITLE = "Федеральные"
 EXTRA_GROUP_TITLE = "Доп. федеральные"
 RUTUBE_GROUP_TITLE = "Rutube"
-REST_GROUP_TITLE = "Остальные"
+REST_GROUP_TITLE = "Региональные"
+
+THEMATIC_GROUP_TITLES = [
+    "Познавательные",
+    "Кино и сериалы",
+    "Развлекательные",
+    "Детские",
+    "Информационные",
+    "Спортивные",
+]
+REPLACEMENT_GROUP_TITLE = "Доп. федеральные +2"
 
 CHELYABINSK_ORDER = [
     "31 канал", "отв", "ктрк", "ural1", "восточный экспресс", "злат-тв",
@@ -61,6 +73,30 @@ def base_key(name: str) -> str:
     b = re.sub(r"\s+", " ", b).strip()
     k = b.lower()
     return ALIASES.get(k, k)
+
+
+def deep_base_key(name: str) -> str:
+    """Strip all trailing parenthetical groups (including (+2) (Абакан)) and HD."""
+    b = name.strip()
+    while True:
+        nb = re.sub(r"\s*\([^()]*\)\s*$", "", b)
+        if nb == b:
+            break
+        b = nb
+    b = re.sub(r"\s+HD\s*$", "", b, flags=re.IGNORECASE)
+    b = re.sub(r"\s+", " ", b).strip()
+    k = b.lower()
+    return ALIASES.get(k, k)
+
+
+def extra_federal_key(name: str) -> str:
+    """Key for matching '+2' replacement names against EXTRA_FEDERAL_ORDER."""
+    b = name.strip()
+    b = re.sub(r"\s*\(\+\d+\)\s*$", "", b)
+    b = re.sub(r"\s+\+\d+\s*$", "", b)
+    b = re.sub(r"\s+HD\s*$", "", b, flags=re.IGNORECASE)
+    b = re.sub(r"\s+", " ", b).strip()
+    return b.lower()
 
 
 def tier(name: str) -> int:
@@ -137,7 +173,6 @@ def main() -> int:
         return extinf[:pos] + f' group-title="{title}"' + extinf[pos:]
 
     lite_by_key = {base_key(e["name"]): e for e in selected if e["group"] in LITE_GROUPS}
-    rest_entries = [e for e in selected if e["group"] not in LITE_GROUPS]
     known_keys = set(CHELYABINSK_ORDER) | set(FEDERAL_ORDER) | set(EXTRA_FEDERAL_ORDER)
     unknown = [e["name"] for k, e in lite_by_key.items() if k not in known_keys]
     if unknown:
@@ -146,20 +181,53 @@ def main() -> int:
     def pick(order):
         return [lite_by_key[k] for k in order if k in lite_by_key]
 
+    extra_entries = []
+    if EXTRA_FILE.exists():
+        _, extra_entries = parse(EXTRA_FILE.read_text(encoding="utf-8-sig"))
+    else:
+        print(f"WARNING: {EXTRA_FILE.name} not found, ngrch sections skipped")
+
+    extra_by_group = {}
+    for e in extra_entries:
+        extra_by_group.setdefault(e["group"], []).append(e)
+
+    replacements = {}
+    for e in extra_by_group.get(REPLACEMENT_GROUP_TITLE, []):
+        replacements[extra_federal_key(e["name"])] = e
+
+    extra_federal_selected = pick(EXTRA_FEDERAL_ORDER)
+    extra_federal_keys = {deep_base_key(e["name"]) for e in extra_federal_selected}
+    for k in lite_by_key:
+        if k not in known_keys:
+            extra_federal_selected.append(lite_by_key[k])
+            extra_federal_keys.add(deep_base_key(lite_by_key[k]["name"]))
+
+    ordered = (
+        [(CHEL_GROUP_TITLE, e) for e in pick(CHELYABINSK_ORDER)]
+        + [(FED_GROUP_TITLE, e) for e in pick(FEDERAL_ORDER)]
+    )
+    for e in extra_federal_selected:
+        k = extra_federal_key(e["name"])
+        ordered.append((EXTRA_GROUP_TITLE, replacements.get(k, e)))
+
+    for title in THEMATIC_GROUP_TITLES:
+        for e in extra_by_group.get(title, []):
+            ordered.append((title, e))
+
     rutube_entries = []
     if RUTUBE_FILE.exists():
         _, rutube_entries = parse(RUTUBE_FILE.read_text(encoding="utf-8-sig"))
     else:
         print(f"WARNING: {RUTUBE_FILE.name} not found, Rutube section skipped")
+    ordered.extend((RUTUBE_GROUP_TITLE, e) for e in rutube_entries)
+    ordered.extend((RUTUBE_GROUP_TITLE, e) for e in extra_by_group.get(RUTUBE_GROUP_TITLE, []))
 
-    ordered = (
-        [(CHEL_GROUP_TITLE, e) for e in pick(CHELYABINSK_ORDER)]
-        + [(FED_GROUP_TITLE, e) for e in pick(FEDERAL_ORDER)]
-        + [(EXTRA_GROUP_TITLE, e) for e in pick(EXTRA_FEDERAL_ORDER)]
-        + [(EXTRA_GROUP_TITLE, lite_by_key[k]) for k in lite_by_key if k not in known_keys]
-        + [(RUTUBE_GROUP_TITLE, e) for e in rutube_entries]
-        + [(REST_GROUP_TITLE, e) for e in rest_entries]
-    )
+    rest_entries = [
+        e for e in selected
+        if e["group"] not in LITE_GROUPS and deep_base_key(e["name"]) not in extra_federal_keys
+    ]
+    ordered.extend((REST_GROUP_TITLE, e) for e in rest_entries)
+    ordered.extend((REST_GROUP_TITLE, e) for e in extra_by_group.get(REST_GROUP_TITLE, []))
 
     lite_out = list(header)
     counts = {}
