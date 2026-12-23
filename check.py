@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Filter playlist keeping only working HLS streams.
+
+Input:  zabava-clean.m3u, zabava-lite.m3u
+Output: zabava-clean-working.m3u, zabava-lite-working.m3u
+
+A stream is considered working if:
+  - playlist URL returns HTTP 200 and starts with #EXTM3U
+  - if it is a master playlist, first variant playlist also returns #EXTM3U with #EXTINF
+  - first media segment is reachable (HTTP 200/206, non-empty)
+"""
+import concurrent.futures
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).parent
+JOBS = [
+    ("zabava-clean.m3u", "zabava-clean-working.m3u"),
+    ("zabava-lite.m3u", "zabava-lite-working.m3u"),
+]
+UA = "HlsWinkPlayer"
+TIMEOUT = 15
+WORKERS = 16
+
+
+def http_get(url, headers=None, timeout=TIMEOUT, limit=None):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    if headers:
+        for k, v in headers.items():
+            req.add_header(k, v)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        status = resp.status
+        data = resp.read(limit if limit else 1024 * 1024)
+        return status, data
+
+
+def first_uri(text):
+    for raw in text.replace("\r", "").split("\n"):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        return line
+    return None
+
+
+def check_stream(url):
+    try:
+        status, data = http_get(url)
+        if status != 200:
+            return False
+        body = data.decode("utf-8", "replace").lstrip("\ufeff \t\r\n")
+        if not body.startswith("#EXTM3U"):
+            return False
+        playlist_url = url
+        if "#EXTINF" not in body:
+            variant = first_uri(body)
+            if not variant:
+                return False
+            playlist_url = urllib.parse.urljoin(url, variant)
+            status, data = http_get(playlist_url)
+            if status != 200:
+                return False
+            body = data.decode("utf-8", "replace").lstrip("\ufeff \t\r\n")
+            if not body.startswith("#EXTM3U") or "#EXTINF" not in body:
+                return False
+        segment = first_uri(body)
+        if not segment:
+            return False
+        seg_url = urllib.parse.urljoin(playlist_url, segment)
+        status, data = http_get(seg_url, headers={"Range": "bytes=0-2047"}, timeout=TIMEOUT)
+        return status in (200, 206) and len(data) > 0
+    except Exception:
+        return False
+
+
+def parse(text):
+    header, entries = [], []
+    cur = None
+    for raw in text.splitlines():
+        line = raw.rstrip("\r")
+        if line.startswith("#EXTM3U"):
+            header.append(line)
+        elif line.startswith("#EXTINF"):
+            if cur is not None:
+                cur["extra"].append(line)
+                continue
+            m = re.search(r'group-title="([^"]*)"', line)
+            cur = {
+                "name": line.rsplit(",", 1)[-1].strip(),
+                "group": m.group(1) if m else "",
+                "extinf": line,
+                "extra": [],
+                "url": "",
+            }
+        elif cur is not None and (line.startswith("#EXTVLCOPT") or line.startswith("#KODIPROP")):
+            cur["extra"].append(line)
+        elif cur is not None and re.match(r"^https?://", line):
+            cur["url"] = line.strip()
+            entries.append(cur)
+            cur = None
+    return header, entries
+
+
+def process(src_name, dst_name):
+    src = HERE / src_name
+    dst = HERE / dst_name
+    if not src.exists():
+        print(f"skip {src_name}: not found")
+        return
+    header, entries = parse(src.read_text(encoding="utf-8-sig"))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        results = list(pool.map(check_stream, [e["url"] for e in entries]))
+    kept = [e for e, ok in zip(entries, results) if ok]
+    out = list(header)
+    for e in kept:
+        out.append(e["extinf"])
+        out.extend(e["extra"])
+        out.append(e["url"])
+    content = "\n".join(out) + "\n"
+    old = dst.read_text(encoding="utf-8") if dst.exists() else None
+    changed = old != content
+    if changed:
+        dst.write_text(content, encoding="utf-8", newline="\n")
+    print(f"{src_name}: {len(entries)} checked, {len(kept)} working, {len(entries) - len(kept)} failed"
+          + (" (updated)" if changed else " (no changes)"))
+
+
+def main():
+    for src, dst in JOBS:
+        process(src, dst)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
