@@ -4,7 +4,7 @@
 
 - Источник Zabava: `https://raw.githubusercontent.com/CrocoUser/zabava-project/refs/heads/main/zabava-full.m3u`
 - Дополнительный источник: `https://ngrch.github.io/iptv/ru_full.m3u` (отобранные и проверенные каналы лежат в `ngrch-extra.m3u`)
-- Полный очищенный плейлист (282 канала, 78 групп):
+- Полный очищенный плейлист (282 канала, 76 групп: 75 именованных + 1 канал без группы):
   `https://raw.githubusercontent.com/ivanovSV90/zabava-clean/main/zabava-clean.m3u`
 - Облегчённый плейлист с удобным порядком (599 каналов):
   `https://raw.githubusercontent.com/ivanovSV90/zabava-clean/main/zabava-lite.m3u`
