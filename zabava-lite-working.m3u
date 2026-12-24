@@ -133,8 +133,6 @@ http://stitch.teletarget.ru/vintera/flighttv/index.m3u8
 http://193.169.178.29:8081/podsekaiTV/chanelHD/playlist.m3u8
 #EXTINF:-1 group-title="Познавательные" tvg-logo="https://ngrch.github.io/iptv/logos/okhota-i-rybalka.png", Охота и рыбалка
 http://185.121.1.163:8083/OhotaRybalka/index.m3u8
-#EXTINF:-1 group-title="Познавательные" tvg-logo="https://ngrch.github.io/iptv/logos/avto-24.png", Авто 24
-https://flussonic.mkpnet.ru/tv-a5fa84789fc4add5/video.m3u8
 #EXTINF:-1 group-title="Познавательные" tvg-logo="https://ngrch.github.io/iptv/logos/ntv-stil-zhizni.png", НТВ Стиль жизни
 https://cdn.ntv.ru/th_style/index.m3u8
 #EXTINF:-1 group-title="Познавательные" tvg-logo="https://ngrch.github.io/iptv/logos/akva.png", Аква
@@ -167,12 +165,14 @@ https://streaming.thestream.cyou/live/44.m3u8
 https://flussonic.mkpnet.ru/tv-aab84159a39fbe84/video.m3u8
 #EXTINF:-1 group-title="Кино и сериалы" tvg-id="tv1000-action" tvg-logo="https://ngrch.github.io/iptv/logos/viju_action.png", Viju TV1000 Action
 https://flussonic.mkpnet.ru/tv-0991ea2ac6292de8/video.m3u8
-#EXTINF:-1 group-title="Кино и сериалы" tvg-id="viasat-nature" tvg-logo="https://ngrch.github.io/iptv/logos/viju_nature.png", Viju Nature
-https://flussonic.mkpnet.ru/tv-7a85ea25208f5bf7/video.m3u8
+#EXTINF:-1 group-title="Кино и сериалы" tvg-id="viasat-history" tvg-logo="https://ngrch.github.io/iptv/logos/viju_history.png", Viju History
+http://flussonic.mkpnet.ru/tv-687ba838ca927b9a/video.m3u8
 #EXTINF:-1 group-title="Кино и сериалы" tvg-id="kinopremiera-hd" tvg-logo="https://ngrch.github.io/iptv/logos/kinopremiera.png", Кинопремьера
 http://185.121.1.163:8083/Kinopremyera/index.m3u8
 #EXTINF:-1 group-title="Кино и сериалы" tvg-id="muzhskoe-kino" tvg-logo="https://ngrch.github.io/iptv/logos/muzhskoe.png", Мужское кино
 http://185.121.1.163:8083/MuzhskoeKino/index.m3u8
+#EXTINF:-1 group-title="Кино и сериалы", OVAA
+http://tv.tuva.ru/ovaa/index.m3u8
 #EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://ngrch.github.io/iptv/logos/kinosemya.png", Киносемья
 http://185.121.1.163:8083/Kinosemya/index.m3u8
 #EXTINF:-1 group-title="Кино и сериалы" tvg-logo="https://ngrch.github.io/iptv/logos/kinoman.png", Киноман
@@ -215,8 +215,6 @@ https://cdn-dvr.ntv.ru/Super/tracks-v1a1/rewind-240.ts.m3u8
 https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-01.smil/playlist.m3u8
 #EXTINF:-1 group-title="Развлекательные" tvg-logo="https://ngrch.github.io/iptv/logos/raz-3.png", RAZ 3
 https://dash2.antik.sk/live/kvartal_tv/playlist.m3u8
-#EXTINF:-1 group-title="Развлекательные" tvg-logo="https://ngrch.github.io/iptv/logos/fashion.png", Fashion
-https://fashionlive.mediacdn.ru/cdn/fashiontv/index.m3u8
 #EXTINF:-1 group-title="Развлекательные" tvg-logo="https://ngrch.github.io/iptv/logos/world-fashion.png", World Fashion
 https://cdn.wfc.tv/cdn/stream-rus.m3u8
 #EXTINF:-1 group-title="Развлекательные" tvg-logo="https://ngrch.github.io/iptv/logos/luxury.png", Luxury
@@ -231,6 +229,8 @@ https://d6lk10bkdgfae.cloudfront.net/playlist.m3u8
 https://5d23269b3ec0c.streamlock.net/WEB_Smilik/Smilik.stream/playlist.m3u8
 #EXTINF:-1 group-title="Детские" tvg-logo="https://ngrch.github.io/iptv/logos/shayan.png", Шаян
 http://s45177.cdn.ngenix.net/hls/CH_R03_SHAYNTV/variant.m3u8
+#EXTINF:-1 group-title="Детские", Чип и Дейл
+http://194.26.229.213/chip-n-dale-rescue-rangers/index.m3u8
 #EXTINF:-1 group-title="Детские" tvg-logo="https://ngrch.github.io/iptv/logos/multimaniya.png", Мультимания
 https://venera.movify.tv/Multimania_16_9/index.m3u8
 #EXTINF:-1 group-title="Детские", NikNik
@@ -1405,8 +1405,6 @@ https://rt-sib-uude-htlive.cdn.ngenix.net/hls/CH_R01_ATVMEDIA/variant.m3u8
 http://rt-sib-uude-htlive.cdn.ngenix.net/hls/CH_R02_BURYAAD/variant.m3u8
 #EXTINF:-1 group-title="Региональные", Жизнь Глазова | Удмуртская Республика
 https://yellow.garant.tv/glazov24/stream.m3u8
-#EXTINF:-1 group-title="Региональные" tvg-logo="https://ngrch.github.io/iptv/logos/dimgrad-24-ulyanovsk.png", ДимГрад 24 | Ульяновск
-https://live-3.otcnet.ru/dimgrad/index.m3u8
 #EXTINF:-1 group-title="Региональные" tvg-logo="https://ngrch.github.io/iptv/logos/nash-dom-11-kanal-penza.png", Наш дом | Пенза
 http://85.234.33.63/stream/c11.m3u8
 #EXTINF:-1 group-title="Региональные" tvg-logo="https://ngrch.github.io/iptv/logos/mtrk-kazakhstan.png", МТРК | Казахстан
