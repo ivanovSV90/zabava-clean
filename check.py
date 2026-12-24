@@ -79,6 +79,9 @@ FORCE_KEEP_FRAGMENTS = {
     "live1.1tvcrimea.ru/milletlive.m3u8",    # Миллет (Крым)
     "simf.1tvcrimea.ru/simferopol24.m3u8",   # Симферополь 24
     "wz-kt.ktk.kz/ktklive/",                 # КТК (Казахстан)
+    "flussonic.mkpnet.ru/tv-687ba838ca927b9a/",  # Viju History
+    "tv.tuva.ru/ovaa/",                      # OVAA
+    "194.26.229.213/chip-n-dale-rescue-rangers/",  # Чип и Дейл
 }
 
 
