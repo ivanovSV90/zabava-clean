@@ -12,9 +12,9 @@ A stream is considered working if:
   - first media segment is reachable (HTTP 200/206, non-empty)
   - it is not in EXCLUDED_IDS (streams that return 404 from Russian networks,
     but sometimes HTTP 200 from GitHub's US runners)
-  - streams in FORCE_KEEP_IDS / FORCE_KEEP_FRAGMENTS are kept (geo-blocked from
-    GitHub's US runners, but they work from Russian networks and were verified
-    locally)
+  - streams in FORCE_KEEP_IDS and all URLs from ngrch-extra.m3u are kept
+    (geo-blocked or flaky from GitHub's US runners, but they work from Russian
+    networks and were verified locally)
 """
 import concurrent.futures
 import re
@@ -58,31 +58,23 @@ FORCE_KEEP_IDS = {
     "9ae8e8a6dc58bdad66190475f9872ecd",  # Rutube TV
 }
 
-# Other streams from ngrch-extra.m3u that work from Russian networks
-# (verified locally with check-zabava.ps1) but fail from GitHub's US runners.
-FORCE_KEEP_FRAGMENTS = {
-    "cdn-dvr.ntv.ru/sledstvie/",             # Следствие вели...
-    "flussonic.mkpnet.ru/tv-aab84159a39fbe84/",  # Viju TV1000
-    "flussonic.mkpnet.ru/tv-0991ea2ac6292de8/",  # Viju TV1000 Action
-    "cdn-dvr.ntv.ru/Pes/",                   # Пёс
-    "cdn-dvr.ntv.ru/Skoraja_pomosh/",        # Скорая помощь
-    "cdn-dvr.ntv.ru/Super/",                 # Ты супер!
-    "media.16pm.ru/live/",                   # Плюс минус 16
-    "tass-hls.servicecdn.ru/httpstreamer/tass-loop-main.stream_480p/",  # ТАСС
-    "hls.tva.cdnvideo.ru/tva/",              # РЖД
-    "s1.tv-nano.com/Magnat/",                # Магнат
-    "fonbet.mediacdn.ru/live/volleyball/",   # Волейбол
-    "bl.webcaster.pro/media/playlist/api_free_fd14ed34164a52d1090e4cb9db93683f/",  # Старт
-    "bl.webcaster.pro/media/playlist/free_621d169e5c631c638136df3cb136c5c9/",      # Старт Баскет
-    "bl.webcaster.pro/media/playlist/free_672d700f2f9510be660253786e4406fe_hd/",   # Старт Триумф
-    "live1.1tvcrimea.ru/1tvcrimea.m3u8",     # Первый Крымский
-    "live1.1tvcrimea.ru/milletlive.m3u8",    # Миллет (Крым)
-    "simf.1tvcrimea.ru/simferopol24.m3u8",   # Симферополь 24
-    "wz-kt.ktk.kz/ktklive/",                 # КТК (Казахстан)
-    "flussonic.mkpnet.ru/tv-687ba838ca927b9a/",  # Viju History
-    "tv.tuva.ru/ovaa/",                      # OVAA
-    "194.26.229.213/chip-n-dale-rescue-rangers/",  # Чип и Дейл
-}
+EXTRA_FILE = HERE / "ngrch-extra.m3u"
+
+
+def load_ngrch_urls():
+    """All ngrch-extra.m3u streams are curated and verified locally in Russia
+    (check-zabava.ps1), but US runners geo-block or flakily drop part of them."""
+    if not EXTRA_FILE.exists():
+        return set()
+    urls = set()
+    for raw in EXTRA_FILE.read_text(encoding="utf-8-sig").splitlines():
+        line = raw.strip()
+        if line.startswith(("http://", "https://")):
+            urls.add(line)
+    return urls
+
+
+NGRCH_URLS = load_ngrch_urls()
 
 
 def http_get(url, headers=None, timeout=TIMEOUT, limit=None):
@@ -110,7 +102,7 @@ def check_stream(url):
         return False
     if "bl.rutube.ru/" in url and any(f"/{fid}/" in url for fid in FORCE_KEEP_IDS):
         return True
-    if any(frag in url for frag in FORCE_KEEP_FRAGMENTS):
+    if url in NGRCH_URLS:
         return True
     try:
         status, data = http_get(url)
