@@ -126,6 +126,8 @@ FORCE_KEEP_HOSTS = {
     "tass-hls.servicecdn.ru",
     "infochh.trkeurasia.ru",
     "cdn-dvr.ntv.ru",
+    "live2-aisttv.cdnvideo.ru",
+    "dagestan.mediacdn.ru",
 }
 
 EXTRA_FILE = HERE / "ngrch-extra.m3u"
