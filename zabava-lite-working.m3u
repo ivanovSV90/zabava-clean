@@ -432,8 +432,6 @@ https://bl.rutube.ru/livestream/e07fffc5eb21f98a5ade09e825d7095a/index.m3u8?s=5a
 https://bl.rutube.ru/livestream/59e0373a9aa587e06aeaf9009f86ded1/index.m3u8?s=h7f5_Or0b3xXhShT-__g6g&e=2096934985&scheme=https
 #EXTINF:-1 group-title="Rutube",НТС (Иркутск)
 https://bl.rutube.ru/livestream/b4c501ea4129408a3c195f9ae4359c0e/index.m3u8?s=E96keiLFSwYB0E8AeuNN8Q&e=2096935007&scheme=https
-#EXTINF:-1 group-title="Rutube",ВЕТТА 24
-https://bl.rutube.ru/livestream/3053eeaecc60e0adef57b81d3498fdd0/index.m3u8?s=MkWJLUjmYt4FGsgrhonHIg&e=2096934998&scheme=https
 #EXTINF:-1 group-title="Rutube",ЮУРГУ-ТВ
 https://bl.rutube.ru/livestream/f6160b4e48cb32b4d5438c66c83b69dc/index.m3u8?s=OoKyNjqo-VtX-zqInJCHYg&e=2096934984&scheme=https
 #EXTINF:-1 group-title="Rutube",Анимач
@@ -1371,8 +1369,6 @@ https://rt-ural-chel-htlive.cdn.ngenix.net/hls/CH_R01_OTT_BST_CHEL/variant.m3u8
 https://rt-mos-htlive.cdn.ngenix.net/hls/CH_R01_TEOTV/playlist.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-id="moskva-24" tvg-logo="https://ngrch.github.io/iptv/logos/m24.png", М24 Москва
 https://stream.smotrim.ru/hls/moscow_24/playlist_3.m3u8
-#EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/rbk.png", РБК
-https://online-video.rbc.ru/spb/rbctv_spb.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/izvestiya.png", Известия
 https://igi-hls.cdnvideo.ru/igi/igi_tcode/playlist.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/rossiya-rtr.png", Россия РТР
