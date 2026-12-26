@@ -331,6 +331,10 @@ https://bl.rutube.ru/livestream/f972da70f03eee3d14fcff4113a8b6e4/index.m3u8?s=6G
 https://bl.rutube.ru/livestream/5835cd10c04311e400f2ed19b1b2fe8b/index.m3u8?s=OSmw5-rlJxSvjMHQn1l-TQ&e=2096935010&scheme=https
 #EXTINF:-1 group-title="Rutube",АСТВ
 https://bl.rutube.ru/livestream/df0faa92ca3f1d7df057c202fd4b21c4/index.m3u8?s=RwLkm-T_jeqLiCpKOWfNog&e=2096935017&scheme=https
+#EXTINF:-1 group-title="Rutube",Фильмач
+https://bl.rutube.ru/livestream/300560a65014ec501a25b1f79df9ad90/index.m3u8?s=hV4Pu2Pjp1Gw4yhbxEckvw&e=2096934970&scheme=https
+#EXTINF:-1 group-title="Rutube",Губерния 33
+https://bl.rutube.ru/livestream/52a1592710d8803b0570bfef9d2fbeff/index.m3u8?s=-cuaEVNLGn1a9sqzCLYbhw&e=2096935002&scheme=https
 #EXTINF:-1 group-title="Rutube",Тайна
 https://bl.rutube.ru/livestream/a11c890a0ec0730ad33bdaaf2d244e1a/index.m3u8?s=p0gcgxiJMqNEMPcxabPEQQ&e=2096934961&scheme=https
 #EXTINF:-1 group-title="Rutube",NHL Network [US]
@@ -391,6 +395,8 @@ https://bl.rutube.ru/livestream/dd022de9cc6c8af89409513fa0a6117a/index.m3u8?s=Tj
 https://bl.rutube.ru/livestream/74bb437ef478a52f42198c50d4241dc7/index.m3u8?s=RIzJQz-LaJbNE1IHvmekow&e=2096934971&scheme=https
 #EXTINF:-1 group-title="Rutube",beIN SPORTS XTRA Español
 https://bl.rutube.ru/livestream/05550e441b09aeec53e60de66b6c47bf/index.m3u8?s=991HKkKMkwFFFS2hTiwkxg&e=2096935051&scheme=https
+#EXTINF:-1 group-title="Rutube",10 канал
+https://bl.rutube.ru/livestream/c9e26bf5c003fd8d477200065ca1a05f/index.m3u8?s=b70KIo1FAMd7hvMwXYhfow&e=2096935018&scheme=https
 #EXTINF:-1 group-title="Rutube",ТНТ Music
 https://bl.rutube.ru/livestream/5a294ae1ed12c44c7053301fb5fa9ba0/index.m3u8?s=DRP0s2rtHdJV4B3v2dHhHg&e=2096935035&scheme=https
 #EXTINF:-1 group-title="Rutube",ДОН 24
@@ -449,14 +455,12 @@ https://bl.rutube.ru/livestream/e07fffc5eb21f98a5ade09e825d7095a/index.m3u8?s=5a
 https://bl.rutube.ru/livestream/59e0373a9aa587e06aeaf9009f86ded1/index.m3u8?s=h7f5_Or0b3xXhShT-__g6g&e=2096934985&scheme=https
 #EXTINF:-1 group-title="Rutube",НТС (Иркутск)
 https://bl.rutube.ru/livestream/b4c501ea4129408a3c195f9ae4359c0e/index.m3u8?s=E96keiLFSwYB0E8AeuNN8Q&e=2096935007&scheme=https
-#EXTINF:-1 group-title="Rutube",Ключайка
-https://bl.rutube.ru/livestream/ed497bdb28846536f3928849f8f7e469/index.m3u8?s=Kd5-0pnRddiKG5PIK_bMpQ&e=2096935030&scheme=https
 #EXTINF:-1 group-title="Rutube",ВЕТТА 24
 https://bl.rutube.ru/livestream/3053eeaecc60e0adef57b81d3498fdd0/index.m3u8?s=MkWJLUjmYt4FGsgrhonHIg&e=2096934998&scheme=https
-#EXTINF:-1 group-title="Rutube",ЮУРГУ-ТВ
-https://bl.rutube.ru/livestream/f6160b4e48cb32b4d5438c66c83b69dc/index.m3u8?s=OoKyNjqo-VtX-zqInJCHYg&e=2096934984&scheme=https
 #EXTINF:-1 group-title="Rutube",Анимач
 https://bl.rutube.ru/livestream/b3019a8983105f5e33f038246f860c32/index.m3u8?s=OphHT30oLg72n1R3j_TbMg&e=2096935024&scheme=https
+#EXTINF:-1 group-title="Rutube",Прима
+https://bl.rutube.ru/livestream/3fd26103b82508289ef7b7f60c77d9c8/index.m3u8?s=fMWxGvc5e_UMMrFKHX26TQ&e=2096935016&scheme=https
 #EXTINF:-1 group-title="Rutube",Самотлор (Нижневартовск)
 https://bl.rutube.ru/livestream/695f0fdefc96b6f7f2b4a311b71f596b/index.m3u8?s=pSfPVnbyWZQ5TkxkuzRTvw&e=2096935006&scheme=https
 #EXTINF:-1 group-title="Rutube",Магас
@@ -497,8 +501,6 @@ https://bl.rutube.ru/livestream/31bd9a668e5dfe5feddb988c96c0998c/index.m3u8?s=d0
 https://bl.rutube.ru/livestream/5a88a8d75565c5cdebeb11d87bfc61e9/index.m3u8?s=KqCaGcsWr-6r9fycQ_Mj1Q&e=2096934988&scheme=https
 #EXTINF:-1 group-title="Rutube",Таврия
 https://bl.rutube.ru/livestream/a969ca8279415378bc8abd345fcfded9/index.m3u8?s=7cxtClRshfHAiKzOsRWKTg&e=2096934988&scheme=https
-#EXTINF:-1 group-title="Rutube",Вдох
-https://bl.rutube.ru/livestream/988ec7330fa38c8a1e5980ba7d02dbbe/index.m3u8?s=OybD9omyBvV9sK8gSqlioA&e=2096934955&scheme=https
 #EXTINF:-1 group-title="Rutube",Рика и Морти
 https://bl.rutube.ru/livestream/478a825bfd784e1e9de08ceceb3d2121/index.m3u8?s=faR4qYDS7dr4RvqhzgI5cg&e=2096935022&scheme=https
 #EXTINF:-1 group-title="Rutube",41 Регион
@@ -549,6 +551,8 @@ https://bl.rutube.ru/livestream/047ba54d846ee185b4209a797a2ae138/index.m3u8?s=nw
 https://bl.rutube.ru/livestream/ec5267347fa50d03edba227906eba679/index.m3u8?s=IgXa7RV5OYWdCpktQkAYOg&e=2096935021&scheme=https
 #EXTINF:-1 group-title="Rutube",Нано ТВ
 https://bl.rutube.ru/livestream/cf958b6c9ae4504be5fc2c1de358a017/index.m3u8?s=LBcKutk_vRlO19W46Ye-Rg&e=2096934954&scheme=https
+#EXTINF:-1 group-title="Rutube",Детективы каждый день
+https://bl.rutube.ru/livestream/e05401be60a9cc719fa7075b6e77b86d/index.m3u8?s=xlQK6iypVkZxqr6dsgif5g&e=2096934970&scheme=https
 #EXTINF:-1 group-title="Rutube",UTV
 https://bl.rutube.ru/livestream/673b559e08f8b99d65a4e8fbbceb911b/index.m3u8?s=EVXUs5cKaVbmcueCv4hIDA&e=2096934990&scheme=https
 #EXTINF:-1 group-title="Rutube",TVS Classic Sports
