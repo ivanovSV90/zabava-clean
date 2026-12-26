@@ -2059,6 +2059,8 @@ http://live-nntv2.cdnvideo.ru/nntv2/vremyan/playlist.m3u8
 https://live-vestinn.cdnvideo.ru/vestinn/nn24/playlist.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/don-24-rostov-na-donu.png", Дон 24 (2) | Ростов-на-Дону
 https://donmedia.bonus-tv.ru/cdn/donmedia/index.m3u8
+#EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/evraziya-orsk.png", Евразия (2) | Орск
+https://infochh.trkeurasia.ru/hlsinfoch/infochhd.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/krasnodar-krasnodarskiy-kray.png", Краснодар (2) | Краснодарский край
 https://rt-sth-krdar-htlive.cdn.ngenix.net/hls/CH_R01_OTT_STH_KRDAR_KRASNODAR/variant.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/kuban-24-krasnodarskiy-kray.png", Кубань 24 (2) | Краснодарский край
