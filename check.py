@@ -83,31 +83,30 @@ DEAD_URLS = {
     "http://live-3.otcnet.ru/congresstv/index.m3u8",
 }
 
-# Working from Russian networks (local check-zabava.ps1) but geo-blocked for
-# GitHub Actions runners in the US (pool channels added during the rebuild).
-FORCE_KEEP_URLS = {
-    "https://cdn.1tvcrimea.ru/24tvcrimea.m3u8",
-    "https://devyatka.iptv2022.com/index.m3u8",
-    "https://serv25.vintera.tv/liptime/liptime/playlist.m3u8",
-    "https://27trk.iptv2022.com/tracks-v1a1/mono.m3u8",
-    "https://edge-ekat1.teletarget.ru/stream/msk/tvspb/index.m3u8",
-    "https://old.tomsk-time.ru/hls/playlist.m3u8",
-    "https://utv.iptv2022.com/index.m3u8",
-    "https://tvtogliatti24.ru/hls/live1080/index.m3u8",
-    "https://hls-shansontv.cdnvideo.ru/shansontv/shansontv-sd.smil/playlist.m3u8",
-    "https://wz-kt.ktk.kz/ktklive/smil:ktk-live.smil/playlist.m3u8",
-    "https://hls-tva.cdnvideo.ru/tva/tvahd.sdp/tracks-v1a1/mono.m3u8",
-    "https://bl.webcaster.pro/media/playlist/api_free_fd14ed34164a52d1090e4cb9db93683f/"
-    "4_79276517/480p/d33bbf3e6ac7c41524eae5d1c3d9258d/4873167902.m3u8"
-    "?live=15&ref=https://tvstart.ru/channels/tv-start/",
-    "https://fontvlive.mediacdn.ru/stream/fontv/playlist.m3u8",
-    "https://rpn3.bozztv.com/dvrfl07/ushba-monj/tracks-v1a1/mono.m3u8",
-    "https://cdn-01.bonus-tv.ru/u/index.m3u8",
-    "https://flussonic.mkpnet.ru/tv-3b21847ece4b1c19/video.m3u8",
-    "https://cdn-01.bonus-tv.ru/rtdoc/index.m3u8",
-    "http://hls.tva.cdnvideo.ru/tva/tvahd.sdp/playlist.m3u8",
-    "https://shayan.bonus-tv.ru/cdn/shayan/index.m3u8",
-    "https://donmedia.bonus-tv.ru/cdn/donmedia/index.m3u8",
+# Hosts working from Russian networks (local check-zabava.ps1) but geo-blocked
+# or flaky from GitHub Actions runners in the US (pool channels added in rebuild).
+FORCE_KEEP_HOSTS = {
+    "cdn.1tvcrimea.ru",
+    "devyatka.iptv2022.com",
+    "serv25.vintera.tv",
+    "27trk.iptv2022.com",
+    "edge-ekat1.teletarget.ru",
+    "old.tomsk-time.ru",
+    "utv.iptv2022.com",
+    "tvtogliatti24.ru",
+    "hls-shansontv.cdnvideo.ru",
+    "wz-kt.ktk.kz",
+    "hls-tva.cdnvideo.ru",
+    "bl.webcaster.pro",
+    "fontvlive.mediacdn.ru",
+    "cdn-01.bonus-tv.ru",
+    "flussonic.mkpnet.ru",
+    "hls.tva.cdnvideo.ru",
+    "shayan.bonus-tv.ru",
+    "donmedia.bonus-tv.ru",
+    "rpn3.bozztv.com",
+    "streaming.astrakhan.ru",
+    "vod.tuva.ru",
 }
 
 EXTRA_FILE = HERE / "ngrch-extra.m3u"
@@ -184,7 +183,8 @@ def check_stream(url):
         return False
     if any(f"/{cid}/" in url for cid in EXCLUDED_IDS):
         return False
-    if url in FORCE_KEEP_URLS or url in NGRCH_URLS:
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    if host in FORCE_KEEP_HOSTS or url in NGRCH_URLS:
         return True
     if "bl.rutube.ru/" in url and any(f"/{fid}/" in url for fid in FORCE_KEEP_IDS):
         return True
