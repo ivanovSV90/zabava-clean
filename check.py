@@ -26,9 +26,9 @@ HERE = Path(__file__).parent
 SRC = HERE / "zabava-lite.m3u"
 WORKING = HERE / "zabava-lite-working.m3u"
 UA = "HlsWinkPlayer"
-TIMEOUT = 15
+TIMEOUT = 20
 WORKERS = 16
-ATTEMPTS = 2
+ATTEMPTS = 3
 EXPECTED_TOTAL = 1000
 GROUPS = ("Основные", "Дополнительные", "Временная")
 RANK = {name: idx for idx, name in enumerate(GROUPS)}
@@ -108,6 +108,7 @@ FORCE_KEEP_HOSTS = {
     "streaming.astrakhan.ru",
     "vod.tuva.ru",
     "tass-hls.servicecdn.ru",
+    "infochh.trkeurasia.ru",
 }
 
 EXTRA_FILE = HERE / "ngrch-extra.m3u"
