@@ -62,6 +62,72 @@ FORCE_KEEP_IDS = {
     "9ae8e8a6dc58bdad66190475f9872ecd",  # Rutube TV
 }
 
+# Known dead from Russian networks (local check-zabava.ps1): these either are
+# geo-DNS-blocked in Russia (stitch.teletarget.ru) or dead only in RU, while US
+# GitHub runners may still get HTTP 200. Never restore them from «Временная».
+DEAD_URLS = {
+    "https://stitch.teletarget.ru/api/v1/hls/504/135/index.m3u8",
+    "https://stitch.teletarget.ru/vintera/terra/index.m3u8",
+    "http://stitch.teletarget.ru/api/v1/hls/vintera/neplaneta/index.m3u8",
+    "http://stitch.teletarget.ru/vintera/flighttv/index.m3u8",
+    "http://stitch.teletarget.ru/vintera/aquatv/index.m3u8",
+    "https://stitch.teletarget.ru/peerstv/joycook/index.m3u8",
+    "https://stitch.teletarget.ru/vintera/kinomenu/index.m3u8",
+    "https://stitch.teletarget.ru/vintera/movieseason/index.m3u8",
+    "http://stitch.teletarget.ru/vintera/sovietmovie/index.m3u8",
+    "https://stitch.teletarget.ru/vintera/motodrive/index.m3u8",
+    "http://212.42.117.34:8080/hls/OshTV.m3u8",
+    "http://141.101.205.134:8080/hls/tvaist.m3u8",
+    "https://bl.rutube.ru/livestream/bed2dcda74004e4e9a61966d2848c027/index.m3u8"
+    "?s=RG45Gei7gpyi4yiFbdTAVg&e=2097192852",
+    "http://live-3.otcnet.ru/congresstv/index.m3u8",
+}
+
+# Working from Russian networks (local check-zabava.ps1) but geo-blocked for
+# GitHub Actions runners in the US (pool channels added during the rebuild).
+FORCE_KEEP_URLS = {
+    "https://cdn.1tvcrimea.ru/24tvcrimea.m3u8",
+    "https://devyatka.iptv2022.com/index.m3u8",
+    "https://serv25.vintera.tv/liptime/liptime/playlist.m3u8",
+    "https://27trk.iptv2022.com/tracks-v1a1/mono.m3u8",
+    "https://edge-ekat1.teletarget.ru/stream/msk/tvspb/index.m3u8",
+    "https://old.tomsk-time.ru/hls/playlist.m3u8",
+    "https://utv.iptv2022.com/index.m3u8",
+    "https://tvtogliatti24.ru/hls/live1080/index.m3u8",
+    "https://hls-shansontv.cdnvideo.ru/shansontv/shansontv-sd.smil/playlist.m3u8",
+    "https://wz-kt.ktk.kz/ktklive/smil:ktk-live.smil/playlist.m3u8",
+    "https://hls-tva.cdnvideo.ru/tva/tvahd.sdp/tracks-v1a1/mono.m3u8",
+    "https://bl.webcaster.pro/media/playlist/api_free_fd14ed34164a52d1090e4cb9db93683f/"
+    "4_79276517/480p/d33bbf3e6ac7c41524eae5d1c3d9258d/4873167902.m3u8"
+    "?live=15&ref=https://tvstart.ru/channels/tv-start/",
+    "https://fontvlive.mediacdn.ru/stream/fontv/playlist.m3u8",
+    "https://rpn3.bozztv.com/dvrfl07/ushba-monj/tracks-v1a1/mono.m3u8",
+    "https://cdn-01.bonus-tv.ru/u/index.m3u8",
+    "https://flussonic.mkpnet.ru/tv-3b21847ece4b1c19/video.m3u8",
+    "https://cdn-01.bonus-tv.ru/rtdoc/index.m3u8",
+    "http://hls.tva.cdnvideo.ru/tva/tvahd.sdp/playlist.m3u8",
+    "https://shayan.bonus-tv.ru/cdn/shayan/index.m3u8",
+    "https://donmedia.bonus-tv.ru/cdn/donmedia/index.m3u8",
+}
+
+EXTRA_FILE = HERE / "ngrch-extra.m3u"
+
+
+def load_ngrch_urls():
+    """Streams from ngrch-extra.m3u were curated and verified locally in Russia,
+    but US runners geo-block or flakily drop part of them."""
+    if not EXTRA_FILE.exists():
+        return set()
+    urls = set()
+    for raw in EXTRA_FILE.read_text(encoding="utf-8-sig").splitlines():
+        line = raw.strip()
+        if line.startswith(("http://", "https://")):
+            urls.add(line)
+    return urls
+
+
+NGRCH_URLS = load_ngrch_urls()
+
 
 def http_get(url, headers=None, timeout=TIMEOUT, limit=None):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
@@ -114,8 +180,12 @@ def check_once(url):
 
 
 def check_stream(url):
+    if url in DEAD_URLS:
+        return False
     if any(f"/{cid}/" in url for cid in EXCLUDED_IDS):
         return False
+    if url in FORCE_KEEP_URLS or url in NGRCH_URLS:
+        return True
     if "bl.rutube.ru/" in url and any(f"/{fid}/" in url for fid in FORCE_KEEP_IDS):
         return True
     for attempt in range(ATTEMPTS):
