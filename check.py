@@ -107,6 +107,7 @@ FORCE_KEEP_HOSTS = {
     "rpn3.bozztv.com",
     "streaming.astrakhan.ru",
     "vod.tuva.ru",
+    "tass-hls.servicecdn.ru",
 }
 
 EXTRA_FILE = HERE / "ngrch-extra.m3u"
