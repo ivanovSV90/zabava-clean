@@ -1397,8 +1397,6 @@ https://s14553.cdn.ngenix.net/hls/CH_R65_OTT_DV_SLIN_ACTV/variant.m3u8
 http://rt-sth-stavr-htlive.cdn.ngenix.net/hls/CH_R01_ATV/variant.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/kavkaz-24-stavropol.png", Кавказ 24 | Ставрополь
 https://rt-sth-stavr-htlive.cdn.ngenix.net/hls/CH_R01_OTT_STH_STAVR_KAVKAZ24/variant.m3u8
-#EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/aist-irkutskaya-oblast.png", Аист (2) | Иркутская область
-https://live2-aisttv.cdnvideo.ru/aisttv2/aisttv.sdp/playlist.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/tst-irkutskaya-oblast.png", ТСТ (2) | Иркутская область
 http://5.183.155.8:88/stream.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/prodvizhenie.png", Продвижение (2) | Астрахань
@@ -1411,8 +1409,6 @@ https://serv24.vintera.tv/vetta/vetta_office/playlist.m3u8
 https://rt-sth-vgrad-htlive.cdn.ngenix.net/hls/CH_R06_OTT_STH_VGRAD_VOLGOGRAD1/variant.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/volgograd-24-volgogradskaya-oblast.png", Волгоград 24 | Волгоградская область
 https://rt-sth-vgrad-htlive.cdn.ngenix.net/hls/CH_R01_OTT_STH_VGRAD_VOLGOGRAD24/variant.m3u8
-#EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/rgvk-dagestan.png", РГВК (2) | Дагестан
-https://dagestan.mediacdn.ru/cdn/dagestan/index.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/devyatka-kirov.png", Девятка (2) | Киров
 https://devyatka.iptv2022.com/index.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/pervyy-gorodskoy-kirov.png", Первый городской | Киров
