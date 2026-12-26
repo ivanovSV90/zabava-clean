@@ -3,16 +3,19 @@
 """Daily availability check for zabava-lite.m3u.
 
 Playlist structure (always 1000 channels, in this group order):
-  - «Основные»       — never moved, even if a stream is unavailable;
-  - «Дополнительные» — available channels (and the only source of new ones);
-  - «Временная»      — temporarily unavailable channels.
+  - «Основные» — never moved, even if a stream is unavailable;
+  - thematic folders («Познавательные», «Кино и сериалы», ...,
+    «Региональные») — channels keep their original folder;
+  - «Дополнительные» — the rest of the channels;
+  - «Временная» — unavailable channels; they stay there forever.
 
 Each run checks every stream:
-  - unavailable in «Дополнительные» -> moved to «Временная»;
-  - available in «Временная» -> returned to «Дополнительные»;
+  - unavailable in any group except «Основные» -> moved to «Временная»;
+  - channels in «Временная» never return, even if they become available again;
+  - available channels keep their current folder;
   - «Основные» always stay in «Основные».
 
-Also writes zabava-lite-working.m3u (only «Основные» + «Дополнительные»).
+Also writes zabava-lite-working.m3u (all channels except «Временная»).
 """
 import concurrent.futures
 import re
@@ -30,7 +33,19 @@ TIMEOUT = 20
 WORKERS = 16
 ATTEMPTS = 3
 EXPECTED_TOTAL = 1000
-GROUPS = ("Основные", "Дополнительные", "Временная")
+GROUPS = (
+    "Основные",
+    "Познавательные",
+    "Кино и сериалы",
+    "Развлекательные",
+    "Детские",
+    "Информационные",
+    "Спортивные",
+    "Rutube",
+    "Региональные",
+    "Дополнительные",
+    "Временная",
+)
 RANK = {name: idx for idx, name in enumerate(GROUPS)}
 
 # Dead from Russian networks (confirmed locally with check-zabava.ps1), although
@@ -263,7 +278,7 @@ def main():
     ok_by_url = dict(zip(urls, results))
 
     moved_to_tmp = 0
-    restored_to_dop = 0
+    tmp_alive_kept = 0
     main_failed = 0
     new_entries = []
     for idx, e in enumerate(entries):
@@ -273,14 +288,15 @@ def main():
             new_group = "Основные"
             if not ok:
                 main_failed += 1
+        elif group == "Временная":
+            new_group = "Временная"
+            if ok:
+                tmp_alive_kept += 1
         elif ok:
-            new_group = "Дополнительные"
-            if group == "Временная":
-                restored_to_dop += 1
+            new_group = group
         else:
             new_group = "Временная"
-            if group != "Временная":
-                moved_to_tmp += 1
+            moved_to_tmp += 1
         new_entries.append({
             "name": e["name"],
             "group": new_group,
@@ -290,7 +306,7 @@ def main():
             "_idx": idx,
         })
 
-    new_entries.sort(key=lambda e: (RANK.get(e["group"], 1), e["_idx"]))
+    new_entries.sort(key=lambda e: (RANK.get(e["group"], len(GROUPS)), e["_idx"]))
     for e in new_entries:
         e.pop("_idx", None)
 
@@ -305,7 +321,8 @@ def main():
 
     print(
         f"{SRC.name}: {len(entries)} checked, {summary}; "
-        f"moved to Временная: {moved_to_tmp}, restored: {restored_to_dop}, "
+        f"moved to Временная: {moved_to_tmp}, "
+        f"Временная still alive (kept forever): {tmp_alive_kept}, "
         f"main unavailable: {main_failed}"
         + (" (updated)" if master_changed else " (no changes)")
     )
