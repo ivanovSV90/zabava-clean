@@ -1955,8 +1955,6 @@ https://zabava-htlive.cdn.ngenix.net/hls/CH_U/variant.m3u8
 https://cdn-01.bonus-tv.ru/u/index.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-id="yu" tvg-logo="https://ngrch.github.io/iptv/logos/you.png", Ю (3)
 https://flussonic.mkpnet.ru/tv-3b21847ece4b1c19/video.m3u8
-#EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/prodvizhenie.png", Продвижение (2)
-http://origin5.mediacdn.ru/live/prodvizhenie_new/index.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/tolk.png", Толк
 https://rt-sib-bul-htlive.cdn.ngenix.net/hls/CH_R01_OTT_SIB_BUL_TOLK/variant.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/tolk.png", Толк (2)
@@ -2165,6 +2163,8 @@ https://zabava-htlive.cdn.ngenix.net/hls/CH_TVC_4/variant.m3u8
 https://zabava-htlive.cdn.ngenix.net/hls/CH_TVC_7/variant.m3u8
 #EXTINF:-1 group-title="Дополнительные" catchup="append" catchup-days="3" catchup-source="?offset=-${offset}&utcstart=${timestamp}",ТВ3
 http://zabava-htlive.cdn.ngenix.net/hls/CH_TV3/variant.m3u8
+#EXTINF:-1 group-title="Временная" tvg-logo="https://ngrch.github.io/iptv/logos/prodvizhenie.png", Продвижение (2)
+http://origin5.mediacdn.ru/live/prodvizhenie_new/index.m3u8
 #EXTINF:-1 group-title="Временная" tvg-logo="https://ngrch.github.io/iptv/logos/kongress.png", Конгресс
 https://stitch.teletarget.ru/api/v1/hls/504/135/index.m3u8
 #EXTINF:-1 group-title="Временная" tvg-logo="https://ngrch.github.io/iptv/logos/terra-incognita.png", Terra Incognita
