@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Filter playlist keeping only working HLS streams.
+"""Daily availability check for zabava-lite.m3u.
 
-Input:  zabava-clean.m3u, zabava-lite.m3u (Челябинск, Федеральные, Доп. федеральные,
-        тематические группы, Rutube, Региональные)
-Output: zabava-clean-working.m3u, zabava-lite-working.m3u (порядок и группы сохраняются)
+Playlist structure (always 1000 channels, in this group order):
+  - «Основные»       — never moved, even if a stream is unavailable;
+  - «Дополнительные» — available channels (and the only source of new ones);
+  - «Временная»      — temporarily unavailable channels.
 
-A stream is considered working if:
-  - playlist URL returns HTTP 200 and starts with #EXTM3U
-  - if it is a master playlist, first variant playlist also returns #EXTM3U with #EXTINF
-  - first media segment is reachable (HTTP 200/206, non-empty)
-  - it is not in EXCLUDED_IDS (streams that return 404 from Russian networks,
-    but sometimes HTTP 200 from GitHub's US runners)
-  - streams in FORCE_KEEP_IDS and all URLs from ngrch-extra.m3u are kept
-    (geo-blocked or flaky from GitHub's US runners, but they work from Russian
-    networks and were verified locally)
+Each run checks every stream:
+  - unavailable in «Дополнительные» -> moved to «Временная»;
+  - available in «Временная» -> returned to «Дополнительные»;
+  - «Основные» always stay in «Основные».
+
+Also writes zabava-lite-working.m3u (only «Основные» + «Дополнительные»).
 """
 import concurrent.futures
 import re
@@ -25,13 +23,15 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).parent
-JOBS = [
-    ("zabava-clean.m3u", "zabava-clean-working.m3u"),
-    ("zabava-lite.m3u", "zabava-lite-working.m3u"),
-]
+SRC = HERE / "zabava-lite.m3u"
+WORKING = HERE / "zabava-lite-working.m3u"
 UA = "HlsWinkPlayer"
 TIMEOUT = 15
 WORKERS = 16
+ATTEMPTS = 2
+EXPECTED_TOTAL = 1000
+GROUPS = ("Основные", "Дополнительные", "Временная")
+RANK = {name: idx for idx, name in enumerate(GROUPS)}
 
 # Dead from Russian networks (confirmed locally with check-zabava.ps1), although
 # GitHub Actions runners in the US sometimes receive HTTP 200 for these paths.
@@ -48,6 +48,10 @@ EXCLUDED_IDS = {
     "CH_R04_OTT_ARKTIKA24_URAL_YNF",
     "CH_R05_KAMINTV",
     "CH_R01_ULPRAVDA",
+    "CH_R03_NVC_OTT",
+    "CH_R28_AOT",
+    "CH_R28_GOROD24",
+    "CH_R01_VOTTV",
 }
 
 # Rutube streams that work from Russian networks (verified locally with
@@ -57,24 +61,6 @@ FORCE_KEEP_IDS = {
     "60b73481dcc9880850f22690142c8d17",  # Record Megamix
     "9ae8e8a6dc58bdad66190475f9872ecd",  # Rutube TV
 }
-
-EXTRA_FILE = HERE / "ngrch-extra.m3u"
-
-
-def load_ngrch_urls():
-    """All ngrch-extra.m3u streams are curated and verified locally in Russia
-    (check-zabava.ps1), but US runners geo-block or flakily drop part of them."""
-    if not EXTRA_FILE.exists():
-        return set()
-    urls = set()
-    for raw in EXTRA_FILE.read_text(encoding="utf-8-sig").splitlines():
-        line = raw.strip()
-        if line.startswith(("http://", "https://")):
-            urls.add(line)
-    return urls
-
-
-NGRCH_URLS = load_ngrch_urls()
 
 
 def http_get(url, headers=None, timeout=TIMEOUT, limit=None):
@@ -97,13 +83,7 @@ def first_uri(text):
     return None
 
 
-def check_stream(url):
-    if any(f"/{cid}/" in url for cid in EXCLUDED_IDS):
-        return False
-    if "bl.rutube.ru/" in url and any(f"/{fid}/" in url for fid in FORCE_KEEP_IDS):
-        return True
-    if url in NGRCH_URLS:
-        return True
+def check_once(url):
     try:
         status, data = http_get(url)
         if status != 200:
@@ -131,6 +111,17 @@ def check_stream(url):
         return status in (200, 206) and len(data) > 0
     except Exception:
         return False
+
+
+def check_stream(url):
+    if any(f"/{cid}/" in url for cid in EXCLUDED_IDS):
+        return False
+    if "bl.rutube.ru/" in url and any(f"/{fid}/" in url for fid in FORCE_KEEP_IDS):
+        return True
+    for attempt in range(ATTEMPTS):
+        if check_once(url):
+            return True
+    return False
 
 
 def parse(text):
@@ -161,33 +152,95 @@ def parse(text):
     return header, entries
 
 
-def process(src_name, dst_name):
-    src = HERE / src_name
-    dst = HERE / dst_name
-    if not src.exists():
-        print(f"skip {src_name}: not found")
-        return
-    header, entries = parse(src.read_text(encoding="utf-8-sig"))
-    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        results = list(pool.map(check_stream, [e["url"] for e in entries]))
-    kept = [e for e, ok in zip(entries, results) if ok]
-    out = list(header)
-    for e in kept:
+def with_group(extinf, title):
+    if re.search(r'group-title="[^"]*"', extinf):
+        return re.sub(r'group-title="[^"]*"', f'group-title="{title}"', extinf, count=1)
+    pos = extinf.rfind(",")
+    if pos < 0:
+        return extinf
+    return extinf[:pos] + f' group-title="{title}"' + extinf[pos:]
+
+
+def render(header, entries):
+    out = list(header or ["#EXTM3U"])
+    for e in entries:
         out.append(e["extinf"])
         out.extend(e["extra"])
         out.append(e["url"])
-    content = "\n".join(out) + "\n"
-    old = dst.read_text(encoding="utf-8") if dst.exists() else None
-    changed = old != content
-    if changed:
-        dst.write_text(content, encoding="utf-8", newline="\n")
-    print(f"{src_name}: {len(entries)} checked, {len(kept)} working, {len(entries) - len(kept)} failed"
-          + (" (updated)" if changed else " (no changes)"))
+    return "\n".join(out) + "\n"
+
+
+def write_if_changed(path, content):
+    old = path.read_text(encoding="utf-8") if path.exists() else None
+    if old != content:
+        path.write_text(content, encoding="utf-8", newline="\n")
+        return True
+    return False
 
 
 def main():
-    for src, dst in JOBS:
-        process(src, dst)
+    if not SRC.exists():
+        print(f"ERROR: {SRC.name} not found")
+        return 1
+    header, entries = parse(SRC.read_text(encoding="utf-8-sig"))
+    urls = sorted({e["url"] for e in entries})
+    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        results = list(pool.map(check_stream, urls))
+    ok_by_url = dict(zip(urls, results))
+
+    moved_to_tmp = 0
+    restored_to_dop = 0
+    main_failed = 0
+    new_entries = []
+    for idx, e in enumerate(entries):
+        ok = ok_by_url.get(e["url"], False)
+        group = e["group"]
+        if group == "Основные":
+            new_group = "Основные"
+            if not ok:
+                main_failed += 1
+        elif ok:
+            new_group = "Дополнительные"
+            if group == "Временная":
+                restored_to_dop += 1
+        else:
+            new_group = "Временная"
+            if group != "Временная":
+                moved_to_tmp += 1
+        new_entries.append({
+            "name": e["name"],
+            "group": new_group,
+            "extinf": with_group(e["extinf"], new_group),
+            "extra": e["extra"],
+            "url": e["url"],
+            "_idx": idx,
+        })
+
+    new_entries.sort(key=lambda e: (RANK.get(e["group"], 1), e["_idx"]))
+    for e in new_entries:
+        e.pop("_idx", None)
+
+    counts = {}
+    for e in new_entries:
+        counts[e["group"]] = counts.get(e["group"], 0) + 1
+    summary = ", ".join(f"{g}: {counts.get(g, 0)}" for g in GROUPS)
+
+    master_changed = write_if_changed(SRC, render(header, new_entries))
+    working_entries = [e for e in new_entries if e["group"] != "Временная"]
+    working_changed = write_if_changed(WORKING, render(header, working_entries))
+
+    print(
+        f"{SRC.name}: {len(entries)} checked, {summary}; "
+        f"moved to Временная: {moved_to_tmp}, restored: {restored_to_dop}, "
+        f"main unavailable: {main_failed}"
+        + (" (updated)" if master_changed else " (no changes)")
+    )
+    print(
+        f"{WORKING.name}: {len(working_entries)} channels"
+        + (" (updated)" if working_changed else " (no changes)")
+    )
+    if len(new_entries) != EXPECTED_TOTAL:
+        print(f"WARNING: expected {EXPECTED_TOTAL} channels, got {len(new_entries)}")
     return 0
 
 
