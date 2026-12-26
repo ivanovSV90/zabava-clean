@@ -1755,8 +1755,6 @@ https://hls-mycdn08724960135.cdnvideo.ru/mycdn08724960135/stream1/tracks-v1a1/mo
 https://qazaqstantv-stream.qazcdn.com/qazaqstantv/qazaqstantv/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 group-title="Дополнительные" ,ГИС Самара
 https://tv.samaragis.ru/new/new/tracks-v1a1/0/stream.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/blackbirdstudiorus/LoganetXIPTV/main/IMG_20230719_152756.png" group-title="Дополнительные" ,Астрахань Спорт
-http://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8
 #EXTINF:-1 tvg-id="start" tvg-logo="https://iptvx.one/picons/start.png" group-title="Дополнительные" ,Старт Live
 https://bl.webcaster.pro/media/playlist/api_free_fd14ed34164a52d1090e4cb9db93683f/4_79276517/480p/d33bbf3e6ac7c41524eae5d1c3d9258d/4873167902.m3u8?live=15&ref=https://tvstart.ru/channels/tv-start/
 #EXTINF:-1 group-title="Дополнительные" ,1TV Sport
@@ -1855,8 +1853,6 @@ https://vod.tuva.ru/kinotv/index.m3u8
 http://s1.tv-nano.com/Nano_rec/index.m3u8
 #EXTINF:-1 tvg-id="NizhniyNovgorod24.ru@SD" group-title="Дополнительные",Нижний Новгород 24 (720p) [Not 24/7]
 https://live-vestinn.cdnvideo.ru/vestinn/nn24-khl/playlist.m3u8
-#EXTINF:-1 tvg-id="Friday.ru@SD" group-title="Дополнительные",Пятница! (576p)
-https://vod.tuva.ru/friday/index.m3u8
 #EXTINF:-1 tvg-id="Solnce.ru@SD" group-title="Дополнительные",Солнце (576p)
 http://tv.mediacdn.ru/live/solntse/playlist.m3u8
 #EXTINF:-1 tvg-id="TVCentr.ru@SD" group-title="Дополнительные",ТВ Центр (480p)
@@ -1885,8 +1881,6 @@ http://livetv.mylifeisgood.net.ru/channels/trash.m3u8
 https://rpn3.bozztv.com/dvrfl07/ushba45/index.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ushba.tv/assets/images/logo-roku1.png" ,Танцы 1
 https://rpn3.bozztv.com/dvrfl07/ushba98/tracks-v1a1/mono.m3u8
-#EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ushba.tv/assets/images/logo-roku1.png" ,Танцы 3
-https://rpn3.bozztv.com/dvrfl07/ushba56/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ushba.tv/assets/images/logo-roku1.png" ,Овертайм
 https://rpn3.bozztv.com/dvrfl07/ushba55/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ushba.tv/assets/images/logo-roku1.png" ,Retrovision
@@ -1921,8 +1915,6 @@ https://rpn3.bozztv.com/dvrfl07/ushba0/tracks-v1a1/mono.m3u8
 https://rpn3.bozztv.com/dvrfl07/ushba-midnightlustmusic/index.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ushba.tv/assets/images/logo-roku1.png" ,Mafia
 https://rpn3.bozztv.com/dvrfl07/ushba-mafia/tracks-v1a1/mono.m3u8
-#EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ushba.tv/assets/images/logo-roku1.png" ,Kpop Play TV
-https://rpn3.bozztv.com/dvrfl07/ushba-m4/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ushba.tv/assets/images/logo-roku1.png" ,Мода 1
 https://rpn3.bozztv.com/dvrfl07/ushba-t8/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ushba.tv/assets/images/logo-roku1.png" ,Мода 2
@@ -1935,8 +1927,6 @@ https://rpn3.bozztv.com/dvrfl07/ushba-m8/tracks-v1a1/mono.m3u8
 https://rpn3.bozztv.com/dvrfl07/ushba-m9/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ushba.tv/assets/images/logo-roku1.png" ,Мода 6
 https://rpn3.bozztv.com/dvrfl07/ushba-m1/tracks-v1a1/mono.m3u8
-#EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ushba.tv/assets/images/logo-roku1.png" ,Fashion TV
-https://rpn3.bozztv.com/dvrfl07/ushba93/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ushba.tv/assets/images/logo-roku1.png" ,Ai Video
 https://rpn3.bozztv.com/dvrfl07/ushba-aivideo/index.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-id="doverie" tvg-logo="https://ngrch.github.io/iptv/logos/moskva-doverie.png", Москва Доверие (2)
