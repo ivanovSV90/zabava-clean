@@ -128,6 +128,7 @@ FORCE_KEEP_HOSTS = {
     "cdn-dvr.ntv.ru",
     "live2-aisttv.cdnvideo.ru",
     "dagestan.mediacdn.ru",
+    "origin5.mediacdn.ru",
 }
 
 EXTRA_FILE = HERE / "ngrch-extra.m3u"
