@@ -81,6 +81,7 @@ DEAD_URLS = {
     "https://bl.rutube.ru/livestream/bed2dcda74004e4e9a61966d2848c027/index.m3u8"
     "?s=RG45Gei7gpyi4yiFbdTAVg&e=2097192852",
     "http://live-3.otcnet.ru/congresstv/index.m3u8",
+    "http://109.207.243.18/2/index.m3u8",
 }
 
 # Hosts working from Russian networks (local check-zabava.ps1) but geo-blocked
@@ -109,6 +110,7 @@ FORCE_KEEP_HOSTS = {
     "vod.tuva.ru",
     "tass-hls.servicecdn.ru",
     "infochh.trkeurasia.ru",
+    "cdn-dvr.ntv.ru",
 }
 
 EXTRA_FILE = HERE / "ngrch-extra.m3u"
