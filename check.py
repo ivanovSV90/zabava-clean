@@ -31,7 +31,7 @@ WORKING = HERE / "zabava-lite-working.m3u"
 UA = "HlsWinkPlayer"
 TIMEOUT = 20
 WORKERS = 16
-ATTEMPTS = 3
+ATTEMPTS = 4
 EXPECTED_TOTAL = 1000
 GROUPS = (
     "Основные",
@@ -75,6 +75,7 @@ FORCE_KEEP_IDS = {
     "d1dff14680d4c84e27908983375f7e89",  # МузСоюз
     "60b73481dcc9880850f22690142c8d17",  # Record Megamix
     "9ae8e8a6dc58bdad66190475f9872ecd",  # Rutube TV
+    "3053eeaecc60e0adef57b81d3498fdd0",  # ВЕТТА 24
 }
 
 # Known dead from Russian networks (local check-zabava.ps1): these either are
@@ -129,6 +130,7 @@ FORCE_KEEP_HOSTS = {
     "live2-aisttv.cdnvideo.ru",
     "dagestan.mediacdn.ru",
     "origin5.mediacdn.ru",
+    "online-video.rbc.ru",
 }
 
 EXTRA_FILE = HERE / "ngrch-extra.m3u"
