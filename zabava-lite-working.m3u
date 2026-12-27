@@ -2009,8 +2009,6 @@ https://streaming.televizor-24-tochka.ru/live/28.m3u8
 https://2vko9pchwon.a.trbcdn.net/livemaster/8ilgc_cw63ucn03p.smil/playlist.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/10-kanal-novokuznetsk.png", 10 канал (2) | Новокузнецк
 http://rmhkuzbass.ru:8082/10kanal/10kanal_720/playlist.m3u8
-#EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/12-kanal-omsk.png", 12 канал (3) | Омск
-https://gtrkomsk-live.cdnvideo.ru/gtrkomsk/gtrkomsk.smil/playlist.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/prodvizhenie.png", Продвижение | Омск
 http://rt-sib-omsk-htlive.cdn.ngenix.net/hls/CH_R01_PRODVIZHENIE/variant.m3u8
 #EXTINF:-1 group-title="Дополнительные" tvg-logo="https://ngrch.github.io/iptv/logos/31-kanal-chelyabinsk.png", 31 канал | Челябинск
