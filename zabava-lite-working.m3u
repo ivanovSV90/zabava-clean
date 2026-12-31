@@ -352,8 +352,6 @@ https://bl.rutube.ru/livestream/9ae8e8a6dc58bdad66190475f9872ecd/index.m3u8?s=2t
 https://bl.rutube.ru/livestream/7758ac4d77fac95e187144ee2c8b368d/index.m3u8?s=D1tobA0gRn-QFW0s_1An0Q&e=2096934968&scheme=https
 #EXTINF:-1 group-title="Rutube",ММТВ
 https://bl.rutube.ru/livestream/965a025e4ebbaf0957415f80c6de8534/index.m3u8?s=eaDzYg1_tj1YFfmW1W-zpw&e=2096935035&scheme=https
-#EXTINF:-1 group-title="Rutube",Record Drum n Bass
-https://bl.rutube.ru/livestream/dc756dfadfdb320e9cec39b35def79e3/index.m3u8?s=XLyzq7EphvFP9lAK--XWTA&e=2096935042&scheme=https
 #EXTINF:-1 group-title="Rutube",ТБВ
 https://bl.rutube.ru/livestream/68b2533a29f7de163842baf1b9dfc17e/index.m3u8?s=6MfivgBoTAJS_9vOE_Z7lg&e=2096935012&scheme=https
 #EXTINF:-1 group-title="Rutube",Sky Sports Premier League
@@ -392,8 +390,6 @@ https://bl.rutube.ru/livestream/7c5ae60686a94e04691f6917e1dec066/index.m3u8?s=Y_
 https://bl.rutube.ru/livestream/c37cd74192c6bc3d6cd6077c0c4fd686/index.m3u8?s=HNaFU5Qg19OGHB0Ube1unQ&e=2096934945&scheme=https
 #EXTINF:-1 group-title="Rutube",Криминальные фильмы
 https://bl.rutube.ru/livestream/87d8eb5aac1c9edae08717331f2adf3a/index.m3u8?s=A3ZwKnc4xkmF_tnpcSNv6g&e=2096934967&scheme=https
-#EXTINF:-1 group-title="Rutube",Record Russian Hits
-https://bl.rutube.ru/livestream/b5f4e1d43e11888455a0a66f0872e77b/index.m3u8?s=NDEdExCKDJUSuK03Os4Xiw&e=2096935039&scheme=https
 #EXTINF:-1 group-title="Rutube",Sports Grid
 https://bl.rutube.ru/livestream/afc3073ec3efc6cb70c88ce6acaf4344/index.m3u8?s=xk2TNFfS4ZGrc72pkr4Fng&e=2096935049&scheme=https
 #EXTINF:-1 group-title="Rutube",Вся Уфа
@@ -1619,8 +1615,6 @@ https://hls-tva.cdnvideo.ru/tva/tvahd.sdp/tracks-v1a1/mono.m3u8
 https://s68149.cdn.ngenix.net/s68149-media-origin/lvs/tvgub/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Дополнительные" ,Хузур ТВ
 https://hls-mycdn08724960135.cdnvideo.ru/mycdn08724960135/stream1/tracks-v1a1/mono.m3u8
-#EXTINF:-1 group-title="Дополнительные",QAZAQSTAN
-https://qazaqstantv-stream.qazcdn.com/qazaqstantv/qazaqstantv/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 group-title="Дополнительные" ,ГИС Самара
 https://tv.samaragis.ru/new/new/tracks-v1a1/0/stream.m3u8
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/blackbirdstudiorus/LoganetXIPTV/main/IMG_20230719_152756.png" group-title="Дополнительные" ,Астрахань Спорт
